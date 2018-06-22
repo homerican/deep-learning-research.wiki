@@ -1,0 +1,3 @@
+Welcome to the deep-learning-research wiki!
+
+ShiDianNao: Shifting Vision Processing Closer to the Sensor
