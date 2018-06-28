@@ -35,7 +35,7 @@ IEEE TRANSACTIONS ON COMPUTER-AIDED DESIGN OF INTEGRATED CIRCUITS AND SYSTEMS, V
 * The DLAU computes 32 hardware neurons with 32 weights every cycle.
 * The clock of DLAU is 200 MHz (one cycle takes 5 ns).
 * Three network sizes—64×64, 128×128, and 256×256 are tested.
-## Resource utilization in FPGA
+### Resource utilization in FPGA
 ## Summary
 * tile-based technique
 * Here 'scalable' means that same design style can be adapted to different hardware resource size instead of same hardware dynamically scalable for different hardware resource configuration or utilization
