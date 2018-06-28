@@ -27,7 +27,7 @@ IEEE TRANSACTIONS ON COMPUTER-AIDED DESIGN OF INTEGRATED CIRCUITS AND SYSTEMS, V
 * PSAU is responsible for the accumulation operation. Fig. 3 presents the PSAU architecture, which accumulates the part sum produced by TMMU.
 * If the part sum is the final result, PSAU will write the value to output buffer and send results to AFAU in a pipeline manner.
 * PSAU can accumulate one part sum every clock cycle, therefore the throughput of PSAU accumulation matches the generation of the part sum in TMMU.
-![psau](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/DLAU-PSAU.png)
+![psau](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/DLAU-PASU.png)
 ### AFAU Architecture
 * AFAU implements the activation function using piecewise linear interpolation (y = ai ∗ x+bi, x ∈ [x1, xi+1]). This method has been widely applied to implement activation functions with negligible accuracy loss when the interval between xi and xi+1 is insignificant.
 * Equation (1) shows the implementation of sigmoid function.
