@@ -7,10 +7,11 @@ IEEE TRANSACTIONS ON COMPUTER-AIDED DESIGN OF INTEGRATED CIRCUITS AND SYSTEMS, V
 ## Contribution
 * Use tile techniques to partition large scale input data. The DLUA architecture can be configured to different size of tile data to leverage the trade off between speed up and hardware cost
 * DLUA composed by three fully pipelined processing units, including tiled matrix multiplication unit (TMMU), part sum accumulation unit (PSAU), and activation function acceleration unit (AFAU). Different network topologies such as CNN, DNN, or even emerging neural networks can be composed from these basic modules. Consequently, the scalability of FPGA-based accelerator is higher than ASIC-based accelerator.
-## DLUA Architecture 
+## DLUA Architecture
 ### Techniques
 * TILE TECHNIQUES
 * HOT SPOT PROFILING then come out key hardware components
+[[Architecture|https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/DLAU-alg.png)]]
 ### Architecture
 ![Architecture](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/DLAU-top-arch.png)
 * TMMU is the primary computational unit, which reads the total weights and tiled nodes data through DMA, performs the calculations,and then transfers the intermediate part sum results to PSAU.
@@ -40,4 +41,3 @@ IEEE TRANSACTIONS ON COMPUTER-AIDED DESIGN OF INTEGRATED CIRCUITS AND SYSTEMS, V
 ## Summary
 * tile-based technique
 * Here 'scalable' means that same design style can be adapted to different hardware resource size instead of same hardware dynamically scalable for different hardware resource configuration or utilization
-
