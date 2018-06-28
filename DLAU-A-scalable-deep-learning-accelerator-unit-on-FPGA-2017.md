@@ -11,20 +11,23 @@ IEEE TRANSACTIONS ON COMPUTER-AIDED DESIGN OF INTEGRATED CIRCUITS AND SYSTEMS, V
 ### Techniques
 * TILE TECHNIQUES
 * HOT SPOT PROFILING then come out key hardware components
-[[Architecture|https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/DLAU-alg.png)]]
+![algorithm](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/DLAU-alg.png)
+![hotspot](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/DLAU-hotspot.png)
 ### Architecture
-![Architecture](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/DLAU-top-arch.png)
 * TMMU is the primary computational unit, which reads the total weights and tiled nodes data through DMA, performs the calculations,and then transfers the intermediate part sum results to PSAU.
 * PSAU collects part sums and performs accumulation. When the accumulation is completed, results will be passed to AFAU.
 * AFAU performs the activation function using piecewise linear interpolation methods.
+![architecture](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/DLAU-top-arch.png)
 ### TMMU
 * Fig. 2 illustrates the TMMU schematic diagram, in which we set tile size = 32 as an example. TMMU first reads the weight matrix data from input buffer into different BRAMs in 32 by the row number of the weight matrix (n = i%32 where n refers to the number of BRAM, and i is the row number of weight matrix). Then, TMMU begins to buffer the tiled node data.
 * In the first time, TMMU reads the tiled 32 values to registers Reg_a and starts execution. In parallel to the computation at every cycle, TMMU reads the next node from input buffer and saves to the registers Reg_b. Consequently, the registers Reg_a and Reg_b can be used alternately.
 * the weight data and the node data are saved in BRAMs and registers. The pipeline takes advantage of time-sharing the coarse-grained accelerators. As a consequence, this implementation enables the TMMU unit to produce a part sum result every clock cycle.
+![tmmu](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/DLAU-TMMU.png)
 ### PSAU Architecture
 * PSAU is responsible for the accumulation operation. Fig. 3 presents the PSAU architecture, which accumulates the part sum produced by TMMU.
 * If the part sum is the final result, PSAU will write the value to output buffer and send results to AFAU in a pipeline manner.
 * PSAU can accumulate one part sum every clock cycle, therefore the throughput of PSAU accumulation matches the generation of the part sum in TMMU.
+![psau](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/DLAU-PSAU.png)
 ### AFAU Architecture
 * AFAU implements the activation function using piecewise linear interpolation (y = ai ∗ x+bi, x ∈ [x1, xi+1]). This method has been widely applied to implement activation functions with negligible accuracy loss when the interval between xi and xi+1 is insignificant.
 * Equation (1) shows the implementation of sigmoid function.
@@ -32,12 +35,15 @@ IEEE TRANSACTIONS ON COMPUTER-AIDED DESIGN OF INTEGRATED CIRCUITS AND SYSTEMS, V
 * For the cases in −8 < x ≤ 0 and 0 < x ≤ 8, different functions are configured. In total, we divide the sigmoid function into four segments
 * AFAU also has both input buffer and output buffer to maintain the throughput with other processing units.
 * In particular, we use two separate BRAMs to store the values of a and b. The computation of AFAU is pipelined to operate sigmoid function every clock cycle.
+![afau](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/DLAU-AFAU.png)
 ## EXPERIMENTS AND DATA ANALYSIS
 * In the experiment we use tile size = 32 considering the hardware resources integrated in the Zedboard development board.
 * The DLAU computes 32 hardware neurons with 32 weights every cycle.
 * The clock of DLAU is 200 MHz (one cycle takes 5 ns).
 * Three network sizes—64×64, 128×128, and 256×256 are tested.
+![result](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/DLAU-result.png)
 ### Resource utilization in FPGA
+![resrc](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/DLAU-fpga-utl.png)
 ## Summary
 * tile-based technique
 * Here 'scalable' means that same design style can be adapted to different hardware resource size instead of same hardware dynamically scalable for different hardware resource configuration or utilization
