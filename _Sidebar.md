@@ -1,2 +1,2 @@
 * [Home](https://github.com/homerican/deep-learning-research/wiki/Home)
-* [Accelerator](https://github.com/homerican/deep-learning-research/wiki/Accelerator)
+* [Accelerator](https://github.com/homerican/deep-learning-research/wiki/Accelerator/DLAU-A-scalable-deep-learning-accelerator-unit-on-FPGA-2017.md)
