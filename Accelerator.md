@@ -1,1 +1,0 @@
-DLAU-A-scalable-deep-learning-accelerator-unit-on-FPGA-2017
