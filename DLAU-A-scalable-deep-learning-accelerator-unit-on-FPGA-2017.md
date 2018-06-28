@@ -12,7 +12,7 @@ IEEE TRANSACTIONS ON COMPUTER-AIDED DESIGN OF INTEGRATED CIRCUITS AND SYSTEMS, V
 * TILE TECHNIQUES
 * HOT SPOT PROFILING then come out key hardware components
 ### Architecture
-![](https://github.com/homerican/deep-learning-research/wiki/Accelerator/images/DLAU-top-arch.png)
+![Architecture](https://github.com/homerican/deep-learning-research/wiki/Accelerator/images/DLAU-top-arch.png)
 * TMMU is the primary computational unit, which reads the total weights and tiled nodes data through DMA, performs the calculations,and then transfers the intermediate part sum results to PSAU.
 * PSAU collects part sums and performs accumulation. When the accumulation is completed, results will be passed to AFAU.
 * AFAU performs the activation function using piecewise linear interpolation methods.
