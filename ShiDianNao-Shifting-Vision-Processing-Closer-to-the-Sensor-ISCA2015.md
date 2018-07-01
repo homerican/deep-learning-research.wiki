@@ -21,7 +21,7 @@ Like many processing architectures,neural network accelerators efficiency and sc
 ![nfu](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/shidannao-nfu.png)
 * Total Px*Py PEs (Px# in x-axis, Py# in y-axis)
 * Grey lines: distribute Px*Py words to all PEs (Px words per bank in NBin)
-* Thick purple lines: to the most right PEs only. to load Py-words (one word from each bank (bank#0~Py-1 or bank#Py~2Py-1)
+* Thick purple lines: to the most right PEs only. to load Py-words (one word from each bank (bank#0 ~ Py-1 or bank#Py ~ 2Py-1)
 * Thin purple lines: to propagate the output result of PEs from right PE to left neighbor PE
 * Blue ashes lines: to propagate the output result of PEs from down PE to upper neighbor PE
 * Brown lines: all outputs of all PEs
@@ -40,7 +40,7 @@ Like many processing architectures,neural network accelerators efficiency and sc
 # NBin, NBout, SB, IB
 * Split the on-chip SRAM into separate buffers (e.g., NBin, NBout, and SB) for different types of data
 * NBin and NBout respectively store input and output neurons, and exchange their functionality when all output neurons have been computed and become the input neurons of the next layer
-* Each of them has 2_Py banks, in order to support SRAM-to-PE data movements, as well as inter-PE data propagations
+* Each of them has 2*Py banks, in order to support SRAM-to-PE data movements, as well as inter-PE data propagations
 * The width of each bank is Px*2 bytes (arithmetic operator is Px-bit in PE)
 * Both NBin and NBout must be sufficiently large to store all neurons of a whole layer
 * SB stores all synapses of a CNN and has Py banks
@@ -49,7 +49,7 @@ In the paper a 288KB on-chip SRAM is implemented, which is sufficient for all 10
 ## Data Orgamization in NB(in/out)
 * Divide input feature map by Px*Py
 * Divide NBin into 2 sets. Each has Py banks.
-* May 1st Px columns in input feature map to 1st set (bank#0~Py-1) and 2nd Px columns to 2nd set (bank#Py~2*Py-1), and then interleavvely mapping
+* May 1st Px columns in input feature map to 1st set (bank#0 ~ Py-1) and 2nd Px columns to 2nd set (bank#Py ~ 2*Py-1), and then interleavvely mapping
 ![nb](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/shidannao-nb.png)
 ## NB Buffer Controller: write
 * Note that here NB means NBin or NBout, but doesn't eman read/write from/to same banks
