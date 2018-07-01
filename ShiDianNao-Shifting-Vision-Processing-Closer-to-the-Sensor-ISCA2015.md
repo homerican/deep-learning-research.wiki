@@ -6,7 +6,7 @@ Like many processing architectures,neural network accelerators efficiency and sc
 * Leverages the specific properties of CNN algorithms, and as a result, it is 60x more energy efficient than DianNao [3], which was targeting a broader set
 * of neural networks.
 * Achieve that level of efficiency not only by eliminating DRAM accesses, but also by carefully minimizing data movements between individual processing elements, from the sensor, and the SRAM holding the CNN model.
-# ArchitectureTop view
+# Architecture Top view
 ![architecture](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/shidannao-arch.png)
 * NB: buffer for neuro
 * IB: buffer for instruction used to configure functions of PE
@@ -21,7 +21,7 @@ Like many processing architectures,neural network accelerators efficiency and sc
 ![nfu](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/shidannao-nfu.png)
 * Total Px*Py PEs (Px# in x-axis, Py# in y-axis)
 * Grey lines: distribute Px*Py words to all PEs (Px words per bank in NBin)
-* Thick purple lines: to the most right PEs only. to load Py-words (one word from each bank (bank #0~Py-1 or bank#Py~2Py-1)
+* Thick purple lines: to the most right PEs only. to load Py-words (one word from each bank (bank#0~Py-1 or bank#Py~2Py-1)
 * Thin purple lines: to propagate the output result of PEs from right PE to left neighbor PE
 * Blue ashes lines: to propagate the output result of PEs from down PE to upper neighbor PE
 * Brown lines: all outputs of all PEs
@@ -47,24 +47,24 @@ Like many processing architectures,neural network accelerators efficiency and sc
 In the paper a 288KB on-chip SRAM is implemented, which is sufficient for all 10 practical CNNs listed in Table 1
 ![sarm](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/shidannao-sram.png)
 ## Data Orgamization in NB(in/out)
-	* Divide input feature map by Px*Py
-	* Divide NBin into 2 sets. Each has Py banks.
-	* May 1st Px columns in input feature map to 1st set (bank#0~Py-1) and 2nd Px columns to 2nd set (bank#Py~2*Py-1), and then interleavvely mapping
+* Divide input feature map by Px*Py
+* Divide NBin into 2 sets. Each has Py banks.
+* May 1st Px columns in input feature map to 1st set (bank#0~Py-1) and 2nd Px columns to 2nd set (bank#Py~2*Py-1), and then interleavvely mapping
 ![nb](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/shidannao-nb.png)
 ## NB Buffer Controller: write
-	* Note that here NB means NBin or NBout, but doesn't eman read/write from/to same banks
-	* Output register file used to temporarily store the collected results from Px*Py PEs
+* Note that here NB means NBin or NBout, but doesn't eman read/write from/to same banks
+* Output register file used to temporarily store the collected results from Px*Py PEs
 ![nb-controller](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/shidannao-controller.png)
 ## NB Buffer Controller: read
 Here Kx*Ky is convolutional filter size
 ![nb-read](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/shidannao-nb-read.png)
 Figure 10 illustrates the six read modes of the NB controller:
-(a) Read multiple banks (#0 to #Py-1).
-(b) Read multiple banks (#Py to #2Py-1).
-(c) Read one bank.
-(d) Read a single neuron.
-(e) Read neurons with a given step size.
-(f) Read a single neuron per bank (#0 to #Py-1 or #Py to #2Py-1)
+* (a) Read multiple banks (#0 to #Py-1).
+* (b) Read multiple banks (#Py to #2Py-1).
+* (c) Read one bank.
+* (d) Read a single neuron.
+* (e) Read neurons with a given step size.
+* (f) Read a single neuron per bank (#0 to #Py-1 or #Py to #2Py-1)
 ![nb-readmode](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/shidannao-nb-readmode.png)
 # Control Instruction
 Use a 61-bit instruction to represent each HFSM state and related parameters (e.g., feature map size), which can be decoded into detailed control signals for a certain number of accelerator cycles.
