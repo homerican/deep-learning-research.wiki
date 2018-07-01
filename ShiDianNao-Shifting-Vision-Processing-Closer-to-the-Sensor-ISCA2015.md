@@ -3,8 +3,7 @@ Like many processing architectures,neural network accelerators efficiency and sc
 # Contribution
 * Study an energy-efficient design of a visual recognition accelerator to be directly embedded with any CMOS or CCD sensor, and fast enough to process images in
 * real time.
-* Leverages the specific properties of CNN algorithms, and as a result, it is 60x more energy efficient than DianNao [3], which was targeting a broader set
-* of neural networks.
+* Leverages the specific properties of CNN algorithms, and as a result, it is 60x more energy efficient than DianNao [3], which was targeting a broader set of neural networks.
 * Achieve that level of efficiency not only by eliminating DRAM accesses, but also by carefully minimizing data movements between individual processing elements, from the sensor, and the SRAM holding the CNN model.
 # Architecture Top view
 ![architecture](https://github.com/homerican/deep-learning-research/blob/master/Accelerator/images/shidannao-arch.png)
